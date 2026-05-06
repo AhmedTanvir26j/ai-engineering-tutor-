@@ -1,0 +1,47 @@
+{
+  "name": "Engineering Tutor n8n Workflow",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {
+        "resource": "file",
+        "operation": "watch",
+        "folderId": "",
+        "options": {}
+      },
+      "name": "Google Drive Trigger",
+      "type": "n8n-nodes-base.googleDriveTrigger",
+      "typeVersion": 1,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "url": "http://localhost:8000/upload",
+        "method": "POST",
+        "responseFormat": "json",
+        "jsonParameters": false,
+        "options": {
+          "bodyContentType": "multipart-form-data"
+        }
+      },
+      "name": "Upload to Tutor Service",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 1,
+      "position": [520, 300]
+    }
+  ],
+  "connections": {
+    "Google Drive Trigger": {
+      "main": [
+        [
+          {
+            "node": "Upload to Tutor Service",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {}
+}
